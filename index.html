@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Expo: Misión ExpoCredit</title>
-<meta name="claude:search" content="Juego 3D de naves en español para aprender factoraje. El jugador guía al robot Expo, recoge facturas, esquiva asteroides, responde preguntas atravesando portales y derrota villanos. Cuatro mundos y un bonus tipo culebrita con una princesa que recoge negocios: Planeta Factura (azul), Cinturón de los NO (morado), Nebulosa de las Cartas (rojo) y Laberinto KYC (verde). Robot detective con sombrero, espacio azul, nave blanca y controles táctiles o de teclado. Juego educativo de formación.">
+<meta name="claude:search" content="Juego 3D de naves en español para aprender factoraje. El jugador guía al robot Expo, recoge facturas, esquiva asteroides, responde preguntas atravesando portales y derrota villanos. Cuatro mundos y un bonus tipo culebrita en el que Andy recoge negocios y descubre las industrias del portafolio: Planeta Factura (azul), Cinturón de los NO (morado), Nebulosa de las Cartas (rojo) y Laberinto KYC (verde). Robot detective con sombrero, espacio azul, nave blanca y controles táctiles o de teclado. Juego educativo de formación.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Press+Start+2P&display=swap">
 <style>
 :root{--navy:#001e4e;--blue:#00a5fe;--ink:#1b2340;--bad:#ff5b45;--ok:#19b37a}
@@ -123,6 +123,12 @@ h1,h2,p{margin:0}
 #bz{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
 #bzTop{position:absolute;left:0;right:0;top:0;height:70px;background:#001e4e;border-bottom:3px solid #fff;display:flex;align-items:center;gap:16px;padding:0 14px;font-size:13px;line-height:1.6}
 #bzTop b{display:block;font-weight:400;font-size:18px;color:#ffe28a}#bzTop button{margin-left:auto;font:inherit;font-size:13px;min-height:46px;padding:8px 14px}
+#bzPan{position:absolute;right:0;top:70px;bottom:98px;width:100px;background:#001e4e;border-left:3px solid #fff;padding:6px 4px;display:flex;flex-direction:column;gap:4px;font-family:Poppins,system-ui,sans-serif;pointer-events:none}#bzPan[hidden]{display:none}
+#bzPan p{margin:0;font-size:12px;font-weight:600;line-height:1.25}#bzPan p b{display:block;font-size:18px;color:#ffe28a}#bzPan small{display:block;font-size:11px;font-weight:400;color:#c0ecff}
+#bzList{list-style:none;margin:0;padding:0;flex:1;min-height:0;display:grid;grid-auto-rows:1fr;gap:3px}#bzList li{position:relative;overflow:hidden;border-radius:4px;background:#0d2a5e;color:#8fa9d4;padding:0 3px 3px 4px;font-size:11px;font-weight:600;letter-spacing:-.045em;line-height:1.2;display:flex;flex-direction:column;justify-content:center;white-space:nowrap}
+#bzList b{font-size:12px;font-weight:700}#bzList i{position:absolute;left:0;bottom:0;height:3px;background:#00a5fe}#bzList .on{background:#12468f;color:#fff}#bzList .on b{color:#ffe28a}#bzList .hot{animation:bzHot .7s}@keyframes bzHot{0%,40%{background:#0077d6;transform:scale(1.04)}}
+@media(min-width:600px){#bzPan{width:236px;padding:12px;gap:8px}#bzPan p{font-size:14px}#bzPan p b{display:inline;margin-left:6px}#bzList li{font-size:13px;letter-spacing:0;flex-direction:row;align-items:center;justify-content:space-between;padding:0 10px 3px}#bzList b{font-size:14px}}
+@media(max-height:500px){#bzPan p small{display:none}#bzList{grid-template-columns:1fr 1fr}#bzList li{font-size:11px;padding:0 6px 3px;flex-direction:column;align-items:flex-start;justify-content:center}#bzList b{font-size:12px}}
 #bzMsg{position:absolute;left:0;right:0;bottom:0;height:98px;background:linear-gradient(#12346b,#001e4e);border-top:3px solid #fff;padding:12px 16px;font-size:13px;line-height:1.6;text-align:center;display:grid;align-content:center;gap:4px;pointer-events:none}
 #bzMsg b{font-weight:400;color:#ffe28a}#bzOver ul{margin:0;padding-left:18px;display:grid;gap:4px;line-height:1.6}
 #bzBan{position:absolute;left:50%;top:80px;transform:translateX(-50%);width:min(94vw,560px);background:#001e4ee6;border:3px solid #ffe28a;border-radius:6px;padding:10px;font-size:13px;line-height:1.7;text-align:center;color:#ffe28a}#bzBan span{color:#fff}#bzSong{color:#99dbff;margin-top:6px;padding-top:6px;border-top:1px solid #005bc9}#bzSong:empty{display:none}#bzSong b{font-weight:400;color:#5fe08a}
@@ -130,9 +136,9 @@ h1,h2,p{margin:0}
 #bzOver{position:absolute;inset:0;display:grid;place-items:center;padding:16px;background:#00123399}
 #bzOver>div{width:min(100%,430px);background:linear-gradient(#12346b,#001e4e);border:4px solid #fff;border-radius:8px;padding:20px;display:grid;gap:14px;font-size:13px;line-height:1.8}#bzOver h2{font-weight:400;font-size:20px;line-height:1.4;color:#ffe28a}#bzOver button{font:inherit;font-size:14px}
 </style>
-<section id="bonus" hidden aria-label="Mundo bonus: la Princesa de los Negocios"><canvas id="bz"></canvas><div id="bzTop"><span>Negocios<b id="bzN">0</b></span><span>Récord<b id="bzB">0</b></span><button id="bzOut">Salir</button></div><div id="bzMsg" role="status"><b></b><span></span></div>
+<section id="bonus" hidden aria-label="Mundo bonus: Andy caza negocios"><canvas id="bz"></canvas><div id="bzTop"><span>Negocios<b id="bzN">0</b></span><span>Récord<b id="bzB">0</b></span><button id="bzOut">Salir</button></div><aside id="bzPan" aria-label="Industrias del portafolio"><p>Portafolio <b id="bzSum"></b><small>sep. 2026</small></p><ul id="bzList"></ul></aside><div id="bzMsg" role="status"><b></b><span></span></div>
 <div id="bzBan" hidden>¡30 negocios! Número 1 en ventas<br><span></span><div id="bzSong"></div></div><div id="bzWin" hidden><button class="go" id="bzAgain2">Otra vez</button><button class="alt" id="bzMenu2">Elegir mundo</button></div>
-<div id="bzOver" hidden role="dialog" aria-modal="true" aria-labelledby="bzT"><div><h2 id="bzT"></h2><p id="bzP"></p><div id="bzTipH">Consejos de Alejandra:<ul id="bzTips"></ul></div><button class="go" id="bzAgain">Otra vez</button><button class="alt" id="bzMenu">Elegir mundo</button></div></div></section>
+<div id="bzOver" hidden role="dialog" aria-modal="true" aria-labelledby="bzT"><div><h2 id="bzT"></h2><p id="bzP"></p><div id="bzTipH">Consejos para vender más:<ul id="bzTips"></ul></div><button class="go" id="bzAgain">Otra vez</button><button class="alt" id="bzMenu">Elegir mundo</button></div></div></section>
 <section id="talk" hidden role="dialog" aria-labelledby="tkN"><div><b id="tkN"></b><p id="tkP"></p></div><div class="ex"><b>Expo</b><p id="tkE"></p></div><button class="go" id="tkGo">¡A validar!</button></section>
 
 <style>
@@ -4706,39 +4712,45 @@ function start(logoImg) {
 
   function ending() { mode = 'ending'; wipe(); clearShots(); pad(false); show('hud', false); Ending.start(() => finish(true)); }
 
-  /* ---------- Mundo bonus: la Princesa de los Negocios (culebrita) ---------- */
+  /* ---------- Mundo bonus: Andy caza negocios (culebrita) ---------- */
   const Bonus = (() => {
-    const cv = $('bz'), c = cv.getContext('2d'), CELL = 14;
-    /* Principales industrias del portafolio, salen más seguido las más grandes */
-    const DEALS = [['Alimentos y bebidas', 6], ['Frutas y verduras', 5], ['Transporte y logística', 4], ['Textil', 3], ['Autopartes', 3], ['Metalmecánica', 2], ['Tecnología', 2], ['Automotriz', 1], ['Farmacéutica', 1], ['MRO', 1]], NOES = ['Contado', 'Consignación', 'Facturación anticipada', 'Mismo grupo', 'Sin orden de compra'];
+    const cv = $('bz'), c = cv.getContext('2d'), PAN = () => innerWidth < 600 ? 100 : 236; let CELL = 14;
+    /* Principales industrias del portafolio a septiembre de 2026: nombre, nombre corto, % del portafolio */
+    const DEALS = [['Alimentos y bebidas', 'Alimentos', 17.5], ['Frutas y verduras', 'Frutas', 14.5], ['Transporte y logística', 'Transporte', 12.1], ['Textil', 'Textil', 9.1], ['Autopartes', 'Autopartes', 8.7], ['Metalmecánica', 'Metalmecánica', 6], ['Tecnología', 'Tecnología', 5.3], ['Automotriz', 'Automotriz', 4.4], ['Farmacéutica', 'Farmacéutica', 3.9], ['Mantenimiento (MRO)', 'MRO', 3]], NOES = ['Contado', 'Consignación', 'Facturación anticipada', 'Mismo grupo', 'Sin orden de compra'];
+    const pct = v => v.toFixed(1).replace('.', ',') + ' %', got = new Set();
+    /* panel lateral: una casilla por industria, se abre al recogerla */
+    const ROWS = DEALS.map(d => { const l = document.createElement('li'), a = document.createElement('span'), s = document.createElement('i'), b = document.createElement('b'); a.textContent = '???'; b.textContent = '?'; l.append(a, b, s); $('bzList').append(l); return l; });
+    const panel = (hot = -1) => { let sum = 0; ROWS.forEach((l, i) => { const d = DEALS[i], open = got.has(i); if (open) sum += d[2]; l.className = open ? 'on' : ''; l.children[0].textContent = open ? (innerWidth < 600 ? d[1] : d[0]) : '???'; l.children[1].textContent = open ? pct(d[2]) : '?'; l.children[2].style.width = open ? d[2] / 17.5 * 100 + '%' : 0; }); if (hot >= 0) { void ROWS[hot].offsetWidth; ROWS[hot].classList.add('hot'); } $('bzSum').textContent = pct(sum); };
     const TIPS = ['Entrego los documentos ordenados.', 'Doy un buen servicio.', 'Hago seguimiento a cada cliente.', 'Respondo rápido y con claridad.', 'Reviso todo antes de enviarlo.', 'Escucho lo que el cliente necesita.', 'Explico claro las tasas y los plazos.', 'Entrego el contrato desde el día 1.', 'Verifico los datos de cada deudor.', 'Cumplo lo que prometo.', 'Pido lo correcto desde el inicio.', 'Acompaño al cliente hasta el fondeo.', 'Pregunto cómo paga cada deudor.', 'Siempre acuerdo el próximo paso.', 'Cuido la relación después del cierre.'];
     const GOAL = 30;                                  // negocios para ser la número 1
     let W = 0, H = 0, ox = 0, oy = 0, cols = 12, rows = 14, body = [], dir = [1, 0], queue = [], deal, bad, badT = 0, n = 0, best = 0, acc = 0, t = 0, state = 'ready', grace = false, grow = 0, bits3 = [], beat = 0, next = 0, deadT = 0, on = false;
     const R = (X, Y, w, h, col) => { c.fillStyle = col; c.fillRect(Math.round(X), Math.round(Y), Math.round(w), Math.round(h)); };
     const D = (X, Y, r, col) => { c.fillStyle = col; X = Math.round(X); Y = Math.round(Y); for (let y = -r; y <= r; y++) { const w = Math.round(Math.sqrt(r * r - y * y + r * .6)); c.fillRect(X - w, Y + y, w * 2 + 1, 1); } };
-    /* Alejandra: 0 y 1 de frente, 2 y 3 de espaldas, 4 triste */
-    const SKIN = '#f6c6a2', HAIR = '#f2c14e', HAIR2 = '#ffe28a', ROOT = '#b98532', DRESS = '#005bc9', DRESS2 = '#003c8f', CAPE = '#b5692e', CAPE2 = '#8a4b1d';
+    /* Andy con su gorra azul de la A: 0 y 1 de frente, 2 y 3 de espaldas, 4 triste */
+    const SKIN = '#f0bd9a', SHADE = '#d3977a', HAIR = '#15131a', NAVY = '#1c2f6b', NAVY2 = '#121f4a', CAP = '#008ae4', CAP2 = '#005bc9';
     const frames = [0, 1, 2, 3, 4].map(f => {
       const a = document.createElement('canvas'); a.width = 26; a.height = 34; const g = a.getContext('2d'), q = (X, Y, w, h, col) => { g.fillStyle = col; g.fillRect(X + 3, Y + 2, w, h); }, back = f === 2 || f === 3, s = f % 2;
-      q(3, 8, 14, 15, HAIR); q(2, 11, 2, 13, HAIR); q(16, 11, 2, 13, HAIR); q(2, 14, 1, 10, HAIR2); q(17, 14, 1, 10, HAIR2);
-      q(3, 18, 14, 9, CAPE); q(2, 21, 16, 7, CAPE); q(2, 27, 16, 1, CAPE2); q(3, 19, 1, 8, CAPE2); q(16, 19, 1, 8, CAPE2);
-      q(6, 18, 8, 5, DRESS); q(6, 22, 8, 2, DRESS); q(5, 24, 10, 3, DRESS); q(4, 27, 12, 2, DRESS); q(4, 28, 12, 1, '#c0ecff'); q(7, 25, 1, 3, DRESS2); q(12, 25, 1, 3, DRESS2); q(6, 22, 8, 1, '#ffcf4a'); q(s ? 6 : 11, 29, 3, 1, '#ffffff');
-      q(4, 18, 2, 4, SKIN); q(14, 18, 2, 4, SKIN);
-      if (back) { q(4, 7, 12, 16, HAIR); q(6, 9, 1, 13, HAIR2); q(10, 10, 1, 13, ROOT); q(13, 9, 1, 13, HAIR2); }
+      q(6, 25, 4, s ? 4 : 5, '#26335c'); q(10, 25, 4, s ? 5 : 4, '#26335c'); q(5, s ? 28 : 29, 5, 1, '#0b0f26'); q(10, s ? 29 : 28, 5, 1, '#0b0f26');
+      q(4, 18, 12, 8, NAVY); q(2, 19 + s, 2, 5, NAVY2); q(16, 20 - s, 2, 5, NAVY2); q(2, 24 + s, 2, 2, SKIN); q(16, 25 - s, 2, 2, SKIN);
+      q(4, 8, 12, 10, SKIN); q(3, 11, 1, 3, SKIN); q(16, 11, 1, 3, SKIN); q(5, 17, 10, 1, SHADE);
+      if (back) { q(4, 8, 12, 6, HAIR); q(5, 14, 10, 1, '#5a4640'); q(9, 19, 2, 7, NAVY2); }
       else {
-        q(5, 8, 10, 10, SKIN); q(6, 18, 8, 1, '#e0a480'); q(4, 7, 12, 3, HAIR); q(4, 9, 2, 8, HAIR); q(14, 9, 2, 8, HAIR); q(9, 9, 2, 1, SKIN); q(8, 7, 4, 1, ROOT); q(5, 7, 2, 1, HAIR2);
-        if (f === 4) { q(7, 12, 1, 2, '#3a2418'); q(12, 12, 1, 2, '#3a2418'); q(8, 16, 4, 1, '#a83a4a'); q(6, 14, 1, 2, '#7fd4ff'); q(13, 14, 1, 2, '#7fd4ff'); }
-        else { q(7, 11, 2, 3, '#ffffff'); q(11, 11, 2, 3, '#ffffff'); q(8, 11, 1, 3, '#5a3a22'); q(11, 11, 1, 3, '#5a3a22'); q(7, 10, 2, 1, '#6b4a2a'); q(11, 10, 2, 1, '#6b4a2a'); q(8, 15, 4, 1, '#d9476a'); q(9, 16, 2, 1, '#ff9fb0'); }
-        q(5, 14, 1, 1, '#ff9f9f'); q(14, 14, 1, 1, '#ff9f9f'); q(8, 18, 1, 3, CAPE2); q(11, 18, 1, 3, CAPE2); q(9, 19, 2, 1, '#ffcf4a');
+        q(4, 8, 1, 4, HAIR); q(15, 8, 1, 4, HAIR); q(8, 18, 4, 7, '#ffffff'); q(7, 18, 1, 4, NAVY2); q(12, 18, 1, 4, NAVY2); q(10, 20, 1, 5, '#c3d3e6'); q(13, 20, 2, 1, '#c0ecff');
+        if (f === 4) { q(7, 12, 1, 2, HAIR); q(12, 12, 1, 2, HAIR); q(8, 16, 4, 1, '#7a1f2a'); q(6, 14, 1, 2, '#7fd4ff'); q(13, 14, 1, 2, '#7fd4ff'); }
+        else { q(7, 11, 2, 3, '#ffffff'); q(11, 11, 2, 3, '#ffffff'); q(8, 11, 1, 3, '#3a2418'); q(11, 11, 1, 3, '#3a2418'); q(7, 15, 6, 2, '#7a1f2a'); q(7, 15, 6, 1, '#ffffff'); }
+        q(9, 14, 2, 1, SHADE);
       }
-      q(5, 4, 10, 3, '#ffcf4a'); q(5, 1, 2, 3, '#ffcf4a'); q(9, 0, 2, 4, '#ffcf4a'); q(13, 1, 2, 3, '#ffcf4a'); q(5, 6, 10, 1, '#e09a1e'); q(9, 5, 2, 1, '#ffffff'); q(6, 5, 1, 1, '#ffffff'); q(13, 5, 1, 1, '#ffffff');
-      const o = document.createElement('canvas'); o.width = 26; o.height = 34; const h = o.getContext('2d'); for (const [X, Y] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) h.drawImage(a, X, Y); h.globalCompositeOperation = 'source-in'; h.fillStyle = '#2a1030'; h.fillRect(0, 0, 26, 34); h.globalCompositeOperation = 'source-over'; h.drawImage(a, 0, 0); return o;
+      q(4, 1, 12, 7, CAP); q(5, 0, 10, 1, CAP); q(4, 6, 12, 1, CAP2);
+      if (back) { q(8, 5, 4, 3, HAIR); q(8, 7, 4, 1, CAP2); q(9, 0, 2, 5, CAP2); }
+      else { q(3, 8, 14, 2, CAP2); q(4, 10, 12, 1, '#003c8f'); q(9, 1, 2, 1, '#ffffff'); q(8, 2, 1, 5, '#ffffff'); q(11, 2, 1, 5, '#ffffff'); q(9, 4, 2, 1, '#ffffff'); }
+      const o = document.createElement('canvas'); o.width = 26; o.height = 34; const h = o.getContext('2d'); for (const [X, Y] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) h.drawImage(a, X, Y); h.globalCompositeOperation = 'source-in'; h.fillStyle = '#0b0f26'; h.fillRect(0, 0, 26, 34); h.globalCompositeOperation = 'source-over'; h.drawImage(a, 0, 0); return o;
     });
     const coin = (X, Y, spin) => { const k = Math.abs(Math.cos(spin)); for (const [r2, col] of [[6, '#a8660f'], [5, '#ffcf4a']]) for (let y = -r2; y <= r2; y++) { const w = Math.round(Math.sqrt(r2 * r2 - y * y + 2) * k); R(X - w, Y + y, w * 2 + 1, 1, col); } if (k > .5) { R(X - 3, Y - 2, 1, 4, '#fff0a8'); R(X - 1, Y - 3, 3, 1, '#a8660f'); R(X - 1, Y, 3, 1, '#a8660f'); R(X - 1, Y + 3, 3, 1, '#a8660f'); R(X - 1, Y - 2, 1, 2, '#a8660f'); R(X + 1, Y + 1, 1, 2, '#a8660f'); R(X, Y - 4, 1, 9, '#a8660f'); } };
     const nope = (X, Y) => { D(X, Y, 6, '#5a0f14'); D(X, Y, 5, '#ff5b45'); for (let i = -2; i <= 2; i++) { R(X + i, Y + i, 2, 1, '#ffffff'); R(X - i, Y + i, 2, 1, '#ffffff'); } };
     const free = () => { const l = []; for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) if (!body.some(b => b[0] === x && b[1] === y) && !(deal && deal.x === x && deal.y === y) && !(bad && bad.x === x && bad.y === y) && Math.abs(x - body[0][0]) + Math.abs(y - body[0][1]) > 2) l.push([x, y]); return l[Math.random() * l.length | 0]; };
-    const pick = () => { let k = Math.random() * DEALS.reduce((s, d) => s + d[1], 0); for (const [a, b] of DEALS) if ((k -= b) <= 0) return a; return DEALS[0][0]; };
-    const spawn = () => { const p = free(); deal = p ? { x: p[0], y: p[1], name: pick() } : null; };
+    /* industrias nuevas primero, para que las 10 alcancen a salir antes de la meta */
+    const pick = () => { const miss = DEALS.map((_, i) => i).filter(i => !got.has(i)), l = miss.length && (GOAL - n <= miss.length || Math.random() < .6) ? miss : DEALS.map((_, i) => i); let k = Math.random() * l.reduce((s, i) => s + DEALS[i][2], 0); for (const i of l) if ((k -= DEALS[i][2]) <= 0) return i; return l[0]; };
+    const spawn = () => { const p = free(); deal = p ? { x: p[0], y: p[1], i: pick() } : null; };
     const at = (x, y) => [ox + x * CELL + CELL / 2, oy + y * CELL + CELL / 2];
     const pop = (x, y, cs, k = 14) => { const [X, Y] = at(x, y); for (let i = 0; i < k; i++) { const a = rnd(0, 6.28), s = rnd(15, 55); bits3.push({ x: X, y: Y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, l: rnd(.3, .8), c: cs[i % cs.length] }); } };
     const tell = (s, tip = '') => { $('bzMsg').firstElementChild.textContent = s; $('bzMsg').lastElementChild.textContent = tip; };
@@ -4746,13 +4758,13 @@ function start(logoImg) {
     const score = () => { $('bzN').textContent = n; $('bzB').textContent = Math.max(best, n); };
     function size() {
       const s = Math.max(2, Math.round(innerWidth < innerHeight ? innerWidth / 176 : innerHeight / 200)), w = Math.ceil(innerWidth / s), h = Math.ceil(innerHeight / s); if (w === W && h === H) return false; W = cv.width = w; H = cv.height = h;
-      const top = Math.ceil(74 / s), low = Math.ceil(100 / s); cols = Math.min(22, Math.floor((W - 6) / CELL)); rows = Math.min(20, Math.floor((H - top - low - 10) / CELL)); ox = Math.round((W - cols * CELL) / 2); oy = top + Math.round((H - top - low - rows * CELL) / 2); return true;
+      CELL = innerWidth < 600 ? 12 : 14; const pan = Math.ceil(PAN() / s), top = Math.ceil(74 / s), low = Math.ceil(100 / s); cols = Math.min(22, Math.floor((W - pan - 5) / CELL)); rows = Math.min(20, Math.floor((H - top - low - 10) / CELL)); ox = Math.round((W - pan - cols * CELL) / 2); oy = H - low - rows * CELL - 4; return true;
     }
-    function reset2() { hush(); const y = rows >> 1; body = [[4, y], [3, y], [2, y]]; dir = [1, 0]; queue = []; n = 0; acc = 0; grow = 0; bad = null; badT = 9; grace = false; deal = null; bits3 = []; state = 'ready'; spawn(); try { best = +localStorage.getItem('expo-m5-best') || 0; } catch { best = 0; } score(); show('bzOver', false); show('bzBan', false); show('bzWin', false); tipN = Math.random() * TIPS.length | 0; tips = []; tell('Desliza para moverte', 'Cada negocio trae un consejo de Alejandra.'); }
+    function reset2() { hush(); got.clear(); panel(); show('bzPan', true); const y = rows >> 1; body = [[4, y], [3, y], [2, y]]; dir = [1, 0]; queue = []; n = 0; acc = 0; grow = 0; bad = null; badT = 9; grace = false; deal = null; bits3 = []; state = 'ready'; spawn(); try { best = +localStorage.getItem('expo-m5-best') || 0; } catch { best = 0; } score(); show('bzOver', false); show('bzBan', false); show('bzWin', false); tipN = Math.random() * TIPS.length | 0; tips = []; tell('Desliza para moverte', 'Descubre las 10 industrias del portafolio.'); }
     function turn(x, y) { if (state === 'over' || state === 'win' || !on) return; const last = queue[queue.length - 1] || dir; if (state === 'ready') { if (x === -1 && !y) return; state = 'run'; tell('¡A buscar negocios!', 'Los círculos rojos no se financian.'); if (x || y) { queue = [[x, y]]; } return; } if ((x === -last[0] && y === -last[1]) || (x === last[0] && y === last[1]) || queue.length > 1) return; queue.push([x, y]); tone(500, .03, 'square', .04); }
     function die() {
       state = 'over'; deadT = 0; tone(300, .5, 'square', .14, 70); tone(200, .7, 'triangle', .16, 50, .15); pop(body[0][0], body[0][1], ['#ffcf4a', '#ff7fb5', '#ffffff'], 26); const rec = n > best; try { localStorage.setItem('expo-m5-best', Math.max(best, n)); } catch { }
-      $('bzT').textContent = rec && n ? '¡Nuevo récord!' : '¡Ay, casi!'; $('bzP').textContent = `Alejandra cerró ${n} ${n === 1 ? 'negocio' : 'negocios'}. ` + (n >= 15 ? `¡Qué vendedora! Le faltaron ${GOAL - n} para ser la número 1.` : `Llega a ${GOAL} y será la número 1 en ventas.`); $('bzTips').innerHTML = ''; tips.slice(-3).forEach(s => { const l = document.createElement('li'); l.textContent = s; $('bzTips').append(l); }); $('bzTipH').hidden = !tips.length; best = Math.max(best, n); score();
+      $('bzT').textContent = rec && n ? '¡Nuevo récord!' : '¡Ay, casi!'; $('bzP').textContent = `Andy cerró ${n} ${n === 1 ? 'negocio' : 'negocios'} y descubrió ${got.size} de 10 industrias. ` + (n >= 15 ? `¡Qué vendedor! Le faltaron ${GOAL - n} para ser el número 1.` : `Llega a ${GOAL} y será el número 1 en ventas.`); $('bzTips').innerHTML = ''; tips.slice(-3).forEach(s => { const l = document.createElement('li'); l.textContent = s; $('bzTips').append(l); }); $('bzTipH').hidden = !tips.length; best = Math.max(best, n); score();
     }
     /* ---------- 30 negocios: Andy baila la Macarena ---------- */
     let winT = 0, gag = -1;
@@ -4776,7 +4788,7 @@ function start(logoImg) {
       c.restore();
     }
     function win() {
-      state = 'win'; winT = 0; beat = 0; next = .5; bits3 = []; best = Math.max(best, n); score(); try { localStorage.setItem('expo-m5-best', best); localStorage.setItem('expo-m5-win', 1); } catch { } marks(); gag = -1; tell('Validando información...', 'Espera un momento.'); show('bzBan', true); show('bzWin', false);
+      state = 'win'; winT = 0; beat = 0; next = .5; bits3 = []; best = Math.max(best, n); score(); try { localStorage.setItem('expo-m5-best', best); localStorage.setItem('expo-m5-win', 1); } catch { } marks(); show('bzPan', false); gag = -1; tell('Validando información...', 'Espera un momento.'); show('bzBan', true); show('bzWin', false);
     }
     /* manos [x, y] desde el centro de los pies, en 16 tiempos; la mano de cada lado se mueve por turnos */
     const HANDS = [[[-29, -52], [17, -28]], [[-29, -52], [29, -52]], [[-29, -58], [29, -52]], [[-29, -58], [29, -58]], [[9, -50], [29, -58]], [[9, -50], [-9, -47]], [[-13, -76], [-9, -47]], [[-13, -76], [13, -76]], [[8, -30], [13, -76]], [[8, -30], [-8, -27]], [[-13, -26], [-8, -27]], [[-13, -26], [13, -26]], [[-13, -26], [13, -26]], [[-13, -26], [13, -26]], [[-13, -26], [13, -26]], [[-20, -92], [20, -92]]];
@@ -4827,7 +4839,7 @@ function start(logoImg) {
       if (hit) { if (!grace) { grace = true; return; } return die(); } grace = false;   // un instante extra para girar
       body.unshift(h); if (grow) grow--; else body.pop();
       if (deal && h[0] === deal.x && h[1] === deal.y) {
-        n++; grow++; pop(h[0], h[1], ['#ffcf4a', '#fff0a8', '#ffffff']); tone(988, .07, 'square', .11); tone(1319, .22, 'square', .11, 1319, .07); { const tip = TIPS[tipN++ % TIPS.length]; tips.push(tip); tell(`¡Negocio de ${deal.name}!`, tip); } deal = null; spawn(); score();
+        n++; grow++; pop(h[0], h[1], ['#ffcf4a', '#fff0a8', '#ffffff']); tone(988, .07, 'square', .11); tone(1319, .22, 'square', .11, 1319, .07); { const tip = TIPS[tipN++ % TIPS.length]; tips.push(tip); const d = DEALS[deal.i], nu = !got.has(deal.i); got.add(deal.i); panel(deal.i); tell(`¡${d[innerWidth < 600 ? 1 : 0]}: ${pct(d[2])}!`, nu && got.size === DEALS.length ? '¡Completaste las 10 industrias!' : tip); if (nu) tone(got.size === DEALS.length ? 1976 : 1568, .25, 'square', .08, undefined, .16); } deal = null; spawn(); score();
         if (n >= GOAL) return win();
       }
       if (bad && h[0] === bad.x && h[1] === bad.y) { pop(h[0], h[1], ['#ff5b45', '#ffffff']); tell(`¡${bad.name}!`, 'Eso no se financia. Pierdes 2 negocios.'); tone(220, .3, 'square', .12, 110); n = Math.max(0, n - 2); for (let i = 0; i < 2 && body.length > 3; i++) body.pop(); bad = null; badT = 8; score(); }
@@ -4838,12 +4850,12 @@ function start(logoImg) {
       if (size() && state !== 'win') reset2(); c.imageSmoothingEnabled = false; t += dt; if (state === 'win') return dance(dt); music(dt); const speed = Math.min(10.5, 5 + n * .15);
       if (state === 'run') { acc += dt * speed; while (acc >= 1 && state === 'run') { acc--; step2(); } if (!bad) { if (n >= 4 && (badT -= dt) <= 0) { const p = free(); if (p) bad = { x: p[0], y: p[1], name: NOES[Math.random() * NOES.length | 0], l: 7 }; } } else if ((bad.l -= dt) <= 0) { bad = null; badT = 6; } }
       if (state === 'over') { const was = deadT; deadT += dt; if (was < .9 && deadT >= .9) { show('bzOver', true); $('bzAgain').focus({ preventScroll: true }); } }
-      /* jardín del castillo */
+      /* jardín */
       R(0, 0, W, H, '#1f7a4c'); for (let y = 0; y < H; y += 9) for (let x = (y / 9 % 2) * 6; x < W; x += 12) R(x, y, 6, 4, '#2a9a5c'); R(ox - 3, oy - 3, cols * CELL + 6, rows * CELL + 6, '#0d4a30');
       for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) { const X = ox + x * CELL, Y = oy + y * CELL; R(X, Y, CELL, CELL, (x + y) % 2 ? '#9fe08a' : '#8fd47c'); const k = (x * 7 + y * 13) % 29; if (k === 3) { R(X + 5, Y + 6, 3, 1, '#ffffff'); R(X + 6, Y + 5, 1, 3, '#ffffff'); R(X + 6, Y + 6, 1, 1, '#ffcf4a'); } else if (k === 11) { R(X + 4, Y + 8, 3, 1, '#ff9fc8'); R(X + 5, Y + 7, 1, 3, '#ff9fc8'); } }
       if (deal) { const [X, Y] = at(deal.x, deal.y), b = Math.round(Math.sin(t * 5)); R(X - 4, Y + 6, 9, 1, '#5fa050'); coin(X, Y - b, t * 3); if ((t * 3 | 0) % 3 === 0) { R(X + 5, Y - 7, 1, 3, '#ffffff'); R(X + 4, Y - 6, 3, 1, '#ffffff'); } }
       if (bad && (bad.l > 2 || Math.sin(t * 20) > 0)) nope(...at(bad.x, bad.y));
-      /* fila de negocios detrás de la princesa; se desliza entre casillas */
+      /* fila de negocios detrás de Andy; se desliza entre casillas */
       const k = state === 'run' && !grace ? acc : 0, nx = body.map((b, i) => { const p = i ? body[i - 1] : [Math.max(0, Math.min(cols - 1, b[0] + dir[0])), Math.max(0, Math.min(rows - 1, b[1] + dir[1]))]; return [b[0] + (p[0] - b[0]) * k, b[1] + (p[1] - b[1]) * k]; });
       for (let i = nx.length - 1; i > 0; i--) { if (state === 'over' && deadT * 22 > nx.length - i) continue; const [X, Y] = at(nx[i][0], nx[i][1]), j = Math.round(Math.sin(t * 9 - i * .9)); R(X - 4, Y + 6, 9, 1, '#5fa050'); coin(X, Y + j, i % 2 ? .3 : -.3); }
       const [X, Y] = at(nx[0][0], nx[0][1]), f = state === 'over' ? 4 : (dir[1] < 0 && state === 'run' ? 2 : 0) + (state === 'run' ? (t * 8 | 0) % 2 : 0); R(X - 6, Y + 7, 13, 2, '#5fa050'); c.drawImage(frames[f], X - 13, Y - 25 + (state === 'run' ? (t * 8 | 0) % 2 : 0));
@@ -4855,7 +4867,7 @@ function start(logoImg) {
     for (const k of ['pointerup', 'pointercancel']) box.addEventListener(k, () => { sw = null; });
     addEventListener('keydown', e => { const k = { ArrowUp: [0, -1], KeyW: [0, -1], ArrowDown: [0, 1], KeyS: [0, 1], ArrowLeft: [-1, 0], KeyA: [-1, 0], ArrowRight: [1, 0], KeyD: [1, 0] }[e.code]; if (on && k) { e.preventDefault(); turn(...k); } });
     $('bzAgain').onclick = $('bzAgain2').onclick = reset2;
-    return { start() { on = true; setTimeout(cook, 60); size(); reset2(); show('bonus', true); }, stop() { on = false; hush(); show('bonus', false); show('bzOver', false); }, tick, turn, win() { n = GOAL; win(); }, icon: () => frames[0].toDataURL(), get s() { return { body, dir, deal, bad, n, state, cols, rows }; }, set(v) { n = v; for (let i = 0; i < v; i++) grow++; } };
+    return { start() { on = true; setTimeout(cook, 60); size(); reset2(); show('bonus', true); }, stop() { on = false; hush(); show('bonus', false); show('bzOver', false); }, tick, turn, win() { n = GOAL; win(); }, icon: () => { const a = document.createElement('canvas'); a.width = a.height = 22; a.getContext('2d').drawImage(frames[0], -2, -1); return a.toDataURL(); }, get s() { return { body, dir, deal, bad, n, state, cols, rows }; }, set(v) { n = v; for (let i = 0; i < v; i++) grow++; } };
   })();
 
   /* ---------- Menú de mundos ---------- */
@@ -4869,8 +4881,8 @@ function start(logoImg) {
   const marks = () => document.querySelectorAll('#worlds button').forEach((b, i) => b.classList.toggle('done', !!done(i)));
   function toMenu() { reset(); mode = 'title'; paused = false; for (const id of ['hud', 'end', 'pz', 'fb', 'gate', 'talk']) show(id, false); show('title', true); marks(); }
   WORLDS.forEach((w, i) => { const b = document.createElement('button'), c = document.createElement('i'), t = document.createElement('span'); b.style.setProperty('--c', w.color); c.style.backgroundImage = `url(${SPRITES.planet[i].src})`; t.textContent = w.name; b.append(c, t); b.onclick = () => setWorld(i); $('worlds').append(b); });
-  { const b = document.createElement('button'), c = document.createElement('i'), t = document.createElement('span'); b.style.setProperty('--c', '#ffe28a'); c.style.background = `#c0ecff url(${Bonus.icon()}) center 3px/76% no-repeat`; c.style.imageRendering = 'pixelated'; t.textContent = 'Bonus'; b.setAttribute('aria-label', 'Bonus: la Princesa de los Negocios'); b.append(c, t); $('worlds').append(b);
-    b.onclick = () => { bonusOn = true; $('wName').textContent = 'Bonus: la Princesa de los Negocios'; $('wSub').textContent = 'Alejandra recoge negocios y su fila crece y crece. ¡No choques!'; document.querySelectorAll('#worlds button').forEach(k => k.setAttribute('aria-pressed', k === b)); }; }
+  { const b = document.createElement('button'), c = document.createElement('i'), t = document.createElement('span'); b.style.setProperty('--c', '#ffe28a'); c.style.background = `#c0ecff url(${Bonus.icon()}) center/84% no-repeat`; c.style.imageRendering = 'pixelated'; t.textContent = 'Bonus'; b.setAttribute('aria-label', 'Bonus: Andy caza negocios'); b.append(c, t); $('worlds').append(b);
+    b.onclick = () => { bonusOn = true; $('wName').textContent = 'Bonus: Andy caza negocios'; $('wSub').textContent = 'Recoge monedas, descubre las industrias y completa el portafolio. ¡No choques!'; document.querySelectorAll('#worlds button').forEach(k => k.setAttribute('aria-pressed', k === b)); }; }
   const playBonus = () => { sound(); show('title', false); mode = 'bonus'; Bonus.start(); }, leaveBonus = () => { Bonus.stop(); toMenu(); };
   $('bzOut').onclick = $('bzMenu').onclick = $('bzMenu2').onclick = leaveBonus;
   $('menu1').onclick = $('menu2').onclick = toMenu; setWorld(0); marks();
